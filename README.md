@@ -45,6 +45,7 @@ python -m venv .venv
 
 ## 演示与发布边界
 
+- [`.github/SANITIZED_SNAPSHOT.md`](.github/SANITIZED_SNAPSHOT.md)：公开仓库从净化快照开始，不包含本地私有历史和指向该历史的 tags。
 - [`docs/demo/recording-script.md`](docs/demo/recording-script.md)：只用公开合成素材的 4–6 分钟口播与录制清单。
 - [`docs/releases/v0.1.0.md`](docs/releases/v0.1.0.md)：最终 iOS UI 验收、已实现能力、P1 限制与本地发布证据。
 - 仓库不嵌入视频/GIF，避免把未经审计的录屏二进制纳入发布物；最终演示以公开合成 Simulator 的 `.xcresult` 为可复跑证据，而不是以剪辑画面替代测试结果。
