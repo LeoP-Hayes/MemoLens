@@ -1,71 +1,159 @@
+<div align="center">
+
 # MemoLens（拾光）
 
-面向 iOS 的多模态个人记忆助手。`v0.1.0` 的核心承诺不是“图片直接写日记”，而是可回溯的证据链：
+面向个人照片的多模态记忆整理、日记生成与检索问答工具。
 
-```mermaid
-flowchart LR
-  A["Asset\n素材身份与哈希"] --> E["Event\n事实与不确定性"]
-  E --> T["Timeline\n确定性排序"]
-  T --> D["Diary\n段落级引用"]
-  E --> I["Memory Index\n可重建派生层"]
-  D --> I
-  I --> G["Grounded Answer\n检索证据与引用"]
-```
+[![Python](https://img.shields.io/badge/Python-3.11--3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.116+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![iOS](https://img.shields.io/badge/iOS-18+-000000?logo=apple&logoColor=white)](https://developer.apple.com/ios/)
+[![License](https://img.shields.io/github/license/LeoP-Hayes/MemoLens)](LICENSE)
 
-Asset 提供可追溯素材身份；Event 分离可见事实与不确定推测；Diary 的每个段落保留 Event/Asset 引用；Memory Answer 只基于检索到的 Event 回答并返回引用。
+</div>
 
-## 3 分钟公开合成 Mock 验证
+MemoLens 支持照片上传、视觉问答、事件整理、时间线生成、日记写作和历史记忆检索。后端基于 FastAPI，iOS 客户端使用 SwiftUI，模型服务通过 OpenAI-Compatible API 接入。
 
-这是一条进程内测试路径，不启动产品服务、不需要 API Key、GPU、Docker 或外部网络，也不执行真实视觉理解。
+## 功能
+
+- 照片上传、SHA-256 去重、尺寸规范化与 EXIF 拍摄时间读取
+- 单图及多图视觉问答，回答附带原始照片引用
+- 多图 Event 抽取、时间排序与来源关联
+- Natural、Minimal、Detailed、English 四种日记风格
+- 日记编辑、风格重写与段落级来源引用
+- Event 关键词/向量混合检索与 RRF 排序
+- 基于检索结果的记忆问答与无证据拒答
+- Mock、OpenAI-Compatible、MiniCPM-V Provider
+- 模型调用延迟、Token 与费用统计
+
+## 快速开始
+
+### 环境要求
+
+- Docker Desktop（推荐）
+- Git
+- Python 3.11～3.13（本地运行后端时需要）
+- Xcode 与 iOS 18+ Simulator（运行 iOS 客户端时需要）
+
+### Docker 启动
+
+克隆仓库并创建本地配置：
 
 ```bash
-python -m venv .venv
-.venv/bin/python -m pip install -e "./backend[dev]"
-.venv/bin/ruff format --check backend eval scripts
-.venv/bin/ruff check backend eval scripts
-.venv/bin/pytest -q backend
-.venv/bin/python scripts/check_repository_consistency.py
-.venv/bin/python eval/run_core_eval.py \
-  --fixtures eval/fixtures/core_v2.jsonl \
-  --output /tmp/core_v2_mock.jsonl
-.venv/bin/python eval/verify_core_v2_reproducibility.py
+git clone https://github.com/LeoP-Hayes/MemoLens.git
+cd MemoLens
+cp .env.example .env
 ```
 
-成功标准是 `core_v2` 的 50 条公开合成合同全部通过，并得到稳定快照；它证明 schema、引用、拒答、缓存和回归边界，不能证明真实视觉质量、外部 Provider 性能或线上容量。
+使用 Mock Provider 启动服务：
 
-## v0.1.0 benchmark 摘要
+```bash
+docker compose -p memolens-quickstart \
+  -f docker-compose.yml \
+  -f docker-compose.mock.yml \
+  up -d --build
+```
 
-| 范围 | 当前证据 | 不能推出 |
-| --- | --- | --- |
-| Mock 合同 | 50/50 公开合成 `core_v2` 通过；schema/citation/refusal 均为 100% | 真实视觉/OCR/grounding 质量或部署性能 |
-| 外部调用合同 | 单模型 `MiniCPM-o-4.5` 公开卡片 3 次冷调用；P50/P95 `1923.294/2051.523 ms` | 跨模型排名、真实语义质量或价格结论 |
-| 脱敏人工质量 | 历史 v7：case fully-supported 84%，claim fully-supported 91.84%，citation 100% | 当前网络延迟、token 或成本 |
+服务启动后访问：
 
-完整范围、来源哈希与失败案例见 [`docs/benchmark.md`](docs/benchmark.md)。
+- API 文档：<http://127.0.0.1:8000/docs>
+- 健康检查：<http://127.0.0.1:8000/health>
 
-## 演示与发布边界
+运行完整示例：
 
-- [`.github/SANITIZED_SNAPSHOT.md`](.github/SANITIZED_SNAPSHOT.md)：公开仓库从净化快照开始，不包含本地私有历史和指向该历史的 tags。
-- [`docs/demo/recording-script.md`](docs/demo/recording-script.md)：只用公开合成素材的 4–6 分钟口播与录制清单。
-- [`docs/releases/v0.1.0.md`](docs/releases/v0.1.0.md)：最终 iOS UI 验收、已实现能力、P1 限制与本地发布证据。
-- 仓库不嵌入视频/GIF，避免把未经审计的录屏二进制纳入发布物；最终演示以公开合成 Simulator 的 `.xcresult` 为可复跑证据，而不是以剪辑画面替代测试结果。
+```bash
+python3 scripts/verify_quickstart.py
+```
 
-## 文档入口
+脚本会上传仓库中的公开示例图片，并依次执行视觉问答、Event 抽取、时间线生成、日记生成、记忆索引、检索和记忆问答。
 
-- [`docs/development/codebase-guide.md`](docs/development/codebase-guide.md)：目录职责、后端/iOS 模块、17 条 API、设置、脚本和维护不变量。
-- [`docs/architecture/system-architecture.md`](docs/architecture/system-architecture.md)：系统组件、数据流、Model Gateway 和失败边界。
-- [`docs/privacy-and-data.md`](docs/privacy-and-data.md)：API Key、图片落盘、元数据、网络、日志和删除限制。
-- [`CONTRIBUTING.md`](CONTRIBUTING.md)：只使用公开合成素材与 Mock 的贡献、测试和范围约束。
-- [`SECURITY.md`](SECURITY.md)：凭据、私有媒体和漏洞报告的安全边界。
-- [`docs/benchmark.md`](docs/benchmark.md)：按 Mock、外部调用和脱敏人工质量拆分的 benchmark。
-- [`demo_assets/README.md`](demo_assets/README.md)：公开合成演示素材的来源与审计方式。
-- [`docs/demo/recording-script.md`](docs/demo/recording-script.md)：最终录制脚本和“已实现/仅 Mock/未实现”口径。
-- [`backend/README.md`](backend/README.md)：本地后端开发与 API 示例。
-- [`ios/README.md`](ios/README.md)：iOS 工程与模拟器测试。
-- [`eval/README.md`](eval/README.md)：评测合同、隐私隔离和复现方式。
-- [`docs/releases/v0.1.0-mvp-checklist.md`](docs/releases/v0.1.0-mvp-checklist.md)：Day 21 候选门禁和首次 Git/tag 边界。
-- [`docs/README.md`](docs/README.md)：完整文档导航。
+停止服务：
 
-GitHub CI 只运行公开合成 `core_v2` 的进程内 Mock 合同、Ruff、pytest 和源码边界审计；它不启动 Docker、不调用外部 Provider，也不读取私人图片。详见 [`.github/workflows/mock-ci.yml`](.github/workflows/mock-ci.yml)。
+```bash
+docker compose -p memolens-quickstart \
+  -f docker-compose.yml \
+  -f docker-compose.mock.yml \
+  down
+```
 
-完整路线见 [`项目规划.md`](项目规划.md)。Day 1～28 验收证据位于 [`docs/reports/`](docs/reports/)。
+同时删除 Quick Start 生成的数据卷：
+
+```bash
+docker compose -p memolens-quickstart \
+  -f docker-compose.yml \
+  -f docker-compose.mock.yml \
+  down -v
+```
+
+### 本地启动后端
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -e "./backend[dev]"
+cp .env.example .env
+.venv/bin/uvicorn app.main:app \
+  --app-dir backend \
+  --host 127.0.0.1 \
+  --port 8000 \
+  --reload
+```
+
+Windows PowerShell 使用 `.venv\Scripts\python` 和 `.venv\Scripts\uvicorn`。
+
+## 配置模型
+
+编辑根目录下的 `.env`：
+
+```dotenv
+MEMOLENS_PROVIDER=openai_compatible
+MEMOLENS_MODEL_ID=your-model-id
+MEMOLENS_MODEL_BASE_URL=https://your-provider.example/v1
+MEMOLENS_MODEL_API_KEY=your-api-key
+```
+
+本机运行的 OpenAI-Compatible 服务可使用：
+
+```dotenv
+MEMOLENS_MODEL_BASE_URL=http://host.docker.internal:8001/v1
+```
+
+使用真实 Provider 启动：
+
+```bash
+docker compose -p memolens up -d --build
+```
+
+查看模型配置并测试连接：
+
+```bash
+curl http://127.0.0.1:8000/api/v1/providers
+curl -X POST http://127.0.0.1:8000/api/v1/providers/test
+```
+
+模型 API Key 仅保存在本地 `.env`。使用外部 Provider 时，处理后的图片、问题和检索上下文会发送到对应服务。
+
+## 启动 iOS 客户端
+
+先启动后端，再打开 Xcode 工程：
+
+```bash
+open ios/MemoLens/MemoLens.xcodeproj
+```
+
+选择 `MemoLens` Scheme 和 iOS 18+ Simulator 后运行。默认 API 地址为 `http://127.0.0.1:8000`，也可在应用设置中修改服务地址。
+
+## 常用入口
+
+| 地址 | 用途 |
+| --- | --- |
+| `GET /health` | 服务状态 |
+| `GET /api/v1/providers` | Provider 与模型信息 |
+| `POST /api/v1/providers/test` | 模型连接测试 |
+| `GET /api/v1/usage/summary` | 调用量、Token 与费用统计 |
+| `/docs` | Swagger API 文档 |
+
+后端与 iOS 的详细使用方式见 [backend/README.md](backend/README.md) 和 [ios/README.md](ios/README.md)。
+
+## License
+
+MemoLens 使用 [MIT License](LICENSE) 开源。

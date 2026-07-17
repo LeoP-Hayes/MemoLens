@@ -60,9 +60,24 @@ def audit(*, require_tag: bool = False) -> dict[str, Any]:
     release_notes = RELEASE_NOTES.read_text(encoding="utf-8")
     plan = PLAN.read_text(encoding="utf-8")
     open_questions = OPEN_QUESTIONS.read_text(encoding="utf-8")
-    for marker in ("```mermaid", "3 分钟公开合成 Mock 验证", "v0.1.0 benchmark 摘要"):
+    for marker in (
+        "# MemoLens（拾光）",
+        "## 快速开始",
+        "docker-compose.mock.yml",
+        "## 配置模型",
+        "## 启动 iOS 客户端",
+        "http://127.0.0.1:8000/docs",
+    ):
         if marker not in readme:
-            errors.append(f"README misses release marker: {marker}")
+            errors.append(f"README misses usage marker: {marker}")
+    for marker in (
+        "```mermaid",
+        "v0.1.0 benchmark 摘要",
+        "docs/reports/",
+        "项目规划.md",
+    ):
+        if marker in readme:
+            errors.append(f"README contains development-only marker: {marker}")
     for marker in REQUIRED_RELEASE_MARKERS:
         if marker not in release_notes:
             errors.append(f"release notes miss boundary: {marker}")
