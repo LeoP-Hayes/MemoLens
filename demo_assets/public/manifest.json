@@ -1,0 +1,81 @@
+{
+  "assets": [
+    {
+      "captured_at": "2026-01-17T09:00:00",
+      "contains_private_data": false,
+      "filename": "01-arrival.jpg",
+      "height": 800,
+      "sha256": "20a3e77cafe418eb0c9f2191022c1f77999cfe8c9132c73005ae3dca0447a5ae",
+      "synthetic": true,
+      "width": 1280
+    },
+    {
+      "captured_at": "2026-01-17T09:08:00",
+      "contains_private_data": false,
+      "filename": "02-notes.jpg",
+      "height": 800,
+      "sha256": "fd58ff34b690f8dac10bd5ea9040e54e96cbee59c5639431011723cab997e93a",
+      "synthetic": true,
+      "width": 1280
+    },
+    {
+      "captured_at": "2026-01-17T09:17:00",
+      "contains_private_data": false,
+      "filename": "03-coffee.jpg",
+      "height": 800,
+      "sha256": "0b8decf3084e5e4063ab255bf1adf90bf2defff149e6359b82f68c3dafdf118e",
+      "synthetic": true,
+      "width": 1280
+    },
+    {
+      "captured_at": "2026-01-17T09:31:00",
+      "contains_private_data": false,
+      "filename": "04-focus.jpg",
+      "height": 800,
+      "sha256": "96da8496aa4ce7c4d09f23452157fd1d3f6df957c8427f3b5a2ec2b97f25016d",
+      "synthetic": true,
+      "width": 1280
+    },
+    {
+      "captured_at": "2026-01-17T09:46:00",
+      "contains_private_data": false,
+      "filename": "05-break.jpg",
+      "height": 800,
+      "sha256": "e7bde70a00fb9b5a9f1c2bf3e9613c3c5817f8979fc37b0f09f49b4c3a037526",
+      "synthetic": true,
+      "width": 1280
+    },
+    {
+      "captured_at": "2026-01-17T10:04:00",
+      "contains_private_data": false,
+      "filename": "06-review.jpg",
+      "height": 800,
+      "sha256": "16e3d080ad0a6d885b0000fd1e6bda9f4e09b59268c629fd9ab08314876c10a7",
+      "synthetic": true,
+      "width": 1280
+    },
+    {
+      "captured_at": "2026-01-17T10:18:00",
+      "contains_private_data": false,
+      "filename": "07-summary.jpg",
+      "height": 800,
+      "sha256": "97aaf42af455bcffd034b9870930eec5294b0e9cd91a6e489eaded24fb55d617",
+      "synthetic": true,
+      "width": 1280
+    },
+    {
+      "captured_at": "2026-01-17T10:35:00",
+      "contains_private_data": false,
+      "filename": "08-finish.jpg",
+      "height": 800,
+      "sha256": "9a1bb8d0d07b86d7279773b50b3c9fa0567bd47cc7a7f56fa4008f749a8a0942",
+      "synthetic": true,
+      "width": 1280
+    }
+  ],
+  "generator": "scripts/generate_public_demo_assets.py",
+  "provenance": "programmatically generated geometric cards; no captured people, places, or private media",
+  "purpose": "MemoLens public workflow demonstration",
+  "schema_version": "1.0",
+  "semantic_limit": "Mock mode validates the pipeline only and does not understand these pixels"
+}

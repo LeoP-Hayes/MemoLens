@@ -1,0 +1,10 @@
+services:
+  backend:
+    build:
+      args:
+        PIP_INDEX_URL: ${MEMOLENS_QUICKSTART_PIP_INDEX_URL:-https://pypi.org/simple}
+    environment:
+      MEMOLENS_PROVIDER: mock
+      MEMOLENS_MODEL_ID: mock-minicpm-v
+      MEMOLENS_MODEL_BASE_URL: http://127.0.0.1:1/v1
+      MEMOLENS_MODEL_API_KEY: ""

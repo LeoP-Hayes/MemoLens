@@ -1,0 +1,59 @@
+name: Mock CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Python 3.11 Mock contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test dependencies
+        run: python -m pip install -e "./backend[dev]"
+
+      - name: Check source formatting
+        run: ruff format --check backend eval scripts
+
+      - name: Lint source and evaluation tooling
+        run: ruff check backend eval scripts
+
+      - name: Run backend tests
+        run: pytest -q backend
+
+      - name: Audit repository documentation and interfaces
+        run: python scripts/check_repository_consistency.py
+
+      - name: Run frozen public Mock integration contract
+        run: >-
+          python eval/run_core_eval.py
+          --fixtures eval/fixtures/core_v2.jsonl
+          --output "$RUNNER_TEMP/core_v2_mock.jsonl"
+
+      - name: Verify deterministic Mock snapshot
+        run: python eval/verify_core_v2_reproducibility.py
+
+      - name: Verify scope-separated benchmark inputs
+        run: python eval/build_day26_benchmark.py --check-contract
+
+      - name: Audit candidate source boundaries
+        run: python scripts/check_mvp_candidate.py --require-git-head
+
+      - name: Audit repository governance contract
+        run: python scripts/check_day27_governance.py

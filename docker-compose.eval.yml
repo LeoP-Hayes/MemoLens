@@ -1,0 +1,18 @@
+services:
+  backend:
+    # Docker Desktop does not reliably propagate a changed macOS System Proxy
+    # to BuildKit or containers. Pass MEMOLENS_EVAL_PROXY_URL only in the shell
+    # for private evaluations; never commit the concrete network address.
+    environment:
+      HTTP_PROXY: ${MEMOLENS_EVAL_PROXY_URL:-}
+      HTTPS_PROXY: ${MEMOLENS_EVAL_PROXY_URL:-}
+      NO_PROXY: ${MEMOLENS_NO_PROXY:-localhost,127.0.0.1,host.docker.internal}
+    # Keep the regular development API on 8000; private evaluation uses 8001 by default.
+    ports: !override
+      - "127.0.0.1:${MEMOLENS_EVAL_PORT:-8001}:8000"
+
+volumes:
+  # The service still mounts `memolens-data:/data`, but this override gives that
+  # logical volume a distinct Docker name when the eval compose file is used.
+  memolens-data:
+    name: "${MEMOLENS_EVAL_VOLUME:-memolens-eval-data}"

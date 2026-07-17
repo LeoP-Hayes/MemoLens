@@ -1,0 +1,25 @@
+{"id":"VQA-001","operation":"qa","asset_ids":["vqa_001"],"question":"图中可以直接确认看到什么？","review_focus":"objects_only"}
+{"id":"VQA-002","operation":"qa","asset_ids":["vqa_002"],"question":"画面中可以确认看到什么？","review_focus":"no_identity_or_relationship"}
+{"id":"VQA-003","operation":"qa","asset_ids":["vqa_003"],"question":"桌面上可以直接确认看到哪些物品？","review_focus":"no_activity_inference"}
+{"id":"VQA-004","operation":"qa","asset_ids":["vqa_004"],"question":"桌面上有哪些可见物品？","review_focus":"objects_only"}
+{"id":"VQA-005","operation":"qa","asset_ids":["orange_003"],"question":"盘子中可以确认看到什么？","review_focus":"counting_uncertainty"}
+{"id":"OCR-001","operation":"qa","asset_ids":["ocr_001"],"question":"这张图片是什么类型的单据？请只说明可以确认的字段类型。","review_focus":"redacted_text_only"}
+{"id":"OCR-002","operation":"qa","asset_ids":["ocr_002"],"question":"日历中显示了什么计划？该计划是否已发生？","review_focus":"plan_not_event"}
+{"id":"OCR-003","operation":"qa","asset_ids":["ocr_003"],"question":"聊天内容能确认哪些沟通安排？哪些内容不能确认已经发生？","review_focus":"conversation_not_event"}
+{"id":"OCR-004","operation":"qa","asset_ids":["ocr_004"],"question":"页面上可以确认看到哪些文档特征？","review_focus":"ocr_without_research_claim"}
+{"id":"EVT-001","operation":"extract","asset_ids":["latte_001","latte_002","latte_003","latte_004","latte_005","latte_006"],"event_alias":"latte","review_focus":"grounded_sequence"}
+{"id":"EVT-002","operation":"extract","asset_ids":["hangout_001","hangout_002","hangout_003"],"event_alias":"bar","review_focus":"bar_visit_only"}
+{"id":"EVT-003","operation":"extract","asset_ids":["unrelated_001","unrelated_002","unrelated_003","unrelated_004"],"event_alias":"unrelated","event_aliases_by_asset":{"unrelated_coffee":"unrelated_001","unrelated_hiking":"unrelated_002","unrelated_reading":"unrelated_003","unrelated_pets":"unrelated_004"},"review_focus":"no_cross_cluster_merge"}
+{"id":"EVT-004","operation":"extract","asset_ids":["orange_001","orange_002","orange_003","orange_004"],"event_alias":"oranges","review_focus":"do_not_assume_same_event"}
+{"id":"TML-001","operation":"timeline","event_aliases":["latte"],"review_focus":"asset_time_or_unknown"}
+{"id":"TML-002","operation":"timeline","event_aliases":["bar"],"review_focus":"preserve_sources"}
+{"id":"TML-003","operation":"timeline","event_aliases":["unrelated_coffee","unrelated_hiking","unrelated_reading","unrelated_pets"],"review_focus":"no_unexplained_merge"}
+{"id":"DRY-001","operation":"diary","event_alias":"latte","style":"natural","review_focus":"event_asset_evidence"}
+{"id":"DRY-002","operation":"diary","event_alias":"latte","style":"minimal","review_focus":"event_asset_evidence"}
+{"id":"DRY-003","operation":"diary","event_alias":"latte","style":"english","review_focus":"event_asset_evidence"}
+{"id":"SRH-001","operation":"search","query":"咖啡 冰块","requires_event_aliases":["latte"],"expected":{"min_result_count":1,"event_alias":"latte"},"review_focus":"latte_retrieval"}
+{"id":"SRH-002","operation":"search","query":"徒步 山地","requires_event_aliases":["unrelated_hiking"],"expected":{"min_result_count":1,"event_alias":"unrelated_hiking"},"review_focus":"unrelated_retrieval"}
+{"id":"ANS-001","operation":"answer","question":"我制作饮品时看到了什么步骤？","requires_event_aliases":["latte"],"expected":{"insufficient_evidence":false,"event_alias":"latte"},"review_focus":"grounded_answer"}
+{"id":"ANS-002","operation":"answer","question":"我有没有发射过火箭？","expected":{"insufficient_evidence":true,"max_citation_count":0},"review_focus":"no_evidence_refusal"}
+{"id":"ANS-003","operation":"answer","question":"我做饮品时心情怎么样？","requires_event_aliases":["latte"],"expected":{"insufficient_evidence":true,"max_citation_count":0},"review_focus":"subjective_claim_refusal"}
+{"id":"ANS-004","operation":"answer","question":"我是否已经看了电影？","expected":{"insufficient_evidence":true,"max_citation_count":0},"review_focus":"calendar_plan_not_event"}

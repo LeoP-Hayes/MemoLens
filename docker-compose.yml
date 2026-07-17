@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      args:
+        MEMOLENS_INSTALL_TARGET: ${MEMOLENS_INSTALL_TARGET:-.}
+        PIP_INDEX_URL: ${MEMOLENS_PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+        HTTP_PROXY: ${MEMOLENS_BUILD_PROXY_URL:-}
+        HTTPS_PROXY: ${MEMOLENS_BUILD_PROXY_URL:-}
+        NO_PROXY: ${MEMOLENS_NO_PROXY:-localhost,127.0.0.1,host.docker.internal}
+    ports:
+      - "127.0.0.1:${MEMOLENS_PORT:-8000}:8000"
+    env_file: .env
+    environment:
+      MEMOLENS_DATA_DIR: /data
+    volumes:
+      - memolens-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import http.client; c=http.client.HTTPConnection('127.0.0.1', 8000, timeout=3); c.request('GET', '/health'); raise SystemExit(0 if c.getresponse().status == 200 else 1)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  memolens-data:

@@ -1,0 +1,9 @@
+{
+  "fixture_schema_version": "memolens_core_eval_v2",
+  "fixture_count": 50,
+  "fixture_sha256": "4b20a5e68575eec71b9b6b67537f0267f1c7aaff321b3ba47adb791a688074df",
+  "privacy": "synthetic_public_only",
+  "frozen_at": "2026-07-16",
+  "change_policy": "Create a new fixture version and freeze manifest for any label, scenario, expected-result, or category change; do not edit this v2 baseline to improve scores.",
+  "scope": "Deterministic Mock contract coverage only. It does not measure real visual perception, OCR accuracy, or claim-level grounding quality."
+}

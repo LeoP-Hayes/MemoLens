@@ -1,0 +1,35 @@
+name: Feature request
+description: Propose a focused improvement with an explicit pipeline, privacy, and evaluation boundary.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: State the user value and the smallest affected part of Asset → Event → Timeline → Diary → Memory Index → Grounded Answer.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed scope and non-goals
+      description: Describe the minimal change, failure boundary, and what is explicitly out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evaluation and privacy plan
+      description: Name public synthetic fixtures, deterministic tests, or manual-review boundaries. Do not attach private media or credentials.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Scope check
+      options:
+        - label: This request does not add local model inference, GPU/CPU/edge serving, model containers, or production deployment work.
+          required: true
+        - label: I have not included private media, API keys, tokens, Provider URLs, or personal paths.
+          required: true

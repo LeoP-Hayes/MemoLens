@@ -1,0 +1,21 @@
+{
+  "schema_version": "memolens_visual_review_v1",
+  "review_scope": "All 27 assets were visually reviewed after the owner authorized model reading and remote-provider evaluation.",
+  "reviewed_asset_ids": [
+    "latte_001", "latte_002", "latte_003", "latte_004", "latte_005", "latte_006",
+    "hangout_001", "hangout_002", "hangout_003", "hangout_004", "hangout_005",
+    "orange_001", "orange_002", "orange_003", "orange_004",
+    "vqa_001", "vqa_002", "vqa_003", "vqa_004",
+    "ocr_001", "ocr_002", "ocr_003", "ocr_004",
+    "unrelated_001", "unrelated_002", "unrelated_003", "unrelated_004"
+  ],
+  "remote_provider_allowed_by_owner": true,
+  "public_release_allowed": false,
+  "private_eval_only_asset_ids": [
+    "latte_001", "latte_002", "latte_003", "latte_004", "latte_005", "latte_006",
+    "hangout_001", "hangout_002", "hangout_003", "hangout_004", "hangout_005",
+    "vqa_002", "vqa_003", "ocr_001", "ocr_002", "ocr_003", "ocr_004"
+  ],
+  "label_source": "visual_review_by_authorized_agent",
+  "ground_truth_path": "eval/annotations/ground-truth-v1.md"
+}

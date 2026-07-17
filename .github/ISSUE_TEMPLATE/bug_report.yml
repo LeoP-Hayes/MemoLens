@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible MemoLens defect without sharing private media or credentials.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach personal photos, screenshots containing private content, API keys, Provider URLs, tokens, `.env` files, databases, or unredacted logs.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem summary
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Use a public synthetic fixture or redacted metadata. Include exact commands and expected/actual behavior.
+      placeholder: |
+        1. Run ...
+        2. Send ...
+        Expected: ...
+        Actual: ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and redacted output
+      description: Include OS, Python version, commit SHA, and stable error code. Remove secrets and personal paths.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed private media, credentials, tokens, Provider URLs, and personal filesystem paths.
+          required: true
